@@ -112,3 +112,13 @@ MIT License - Part of the Melusina OS project.
 - [Documentation](https://docs.melusina-os.org)
 - [Architecture](../docs/MELUSINA_ARCHITECTURE_v2.html)
 - [Solana Explorer](https://explorer.solana.com)
+
+## Signed PearlKit PDFs
+
+[The PDF checker](verify/pdf/index.html) reads a finished PDF and a detached `.proof.json` in the browser. Confirm the base58 issuer public key independently. The page makes no network requests for verification. It requires Web Crypto with Ed25519 and accepts a PDF up to 64 MiB with a proof up to 64 KiB.
+
+The issuer signs the raw SHA-256 digest of the exact two-space-indented `pearlkit.pdf.v1` statement using the shared melusina-pdf convention. The statement covers the file digest, length, asset, revision and registry receipt ID. The checker validates the issuer signature and compares those fields to the PDF and receipt. The separate printed-block verifier keeps its original encoding.
+
+Use `pearl verify-stamp` with the independently confirmed registry pin and issuer key for both signatures. Check the issuing service for withdrawal status. Neither a matching file nor an issuer signature establishes current status, legal effect or a Solana observation.
+
+For a synthetic test, run `stamp/check-trustmaster.sh ../melusina-pdf /tmp/guide-example` from the PearlKit checkout using a fresh output directory. In this repository with Playwright installed, run `node .github/tests/pdf.cjs /tmp/guide-example`. Set `CHROMIUM` to use a system browser.

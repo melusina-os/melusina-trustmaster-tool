@@ -1,0 +1,30 @@
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; color: #242341; background: linear-gradient(140deg,#171434,#332c60); font: 16px/1.5 system-ui,sans-serif }
+main { margin: auto; max-width: 700px; padding: 24px 16px 48px }
+.brand { display:inline-block; padding: 8px 0 18px; color: white; font-weight: 650; text-decoration: none }
+article { background: white; border-radius: 20px; overflow: hidden }
+.rule { height: 5px; background: linear-gradient(90deg,#8450db,#3963ba,#07947b) }
+.body { padding: clamp(18px,5vw,36px) }
+.category { color: #6034ad; font-size: 12px; font-weight: 750; letter-spacing: .12em }
+h1 { margin: 6px 0; font-size: clamp(26px,5vw,34px); line-height: 1.18; letter-spacing: -.03em }
+p { margin: 8px 0; color: #515268 }
+label { display: block; font-weight: 650; margin: 19px 0 5px }
+input { font: inherit; max-width: 100%; width: 100%; border: 1px solid #acacbd; min-height: 48px; border-radius: 9px; padding: 10px 12px; background: #fcfcff }
+input[type=file] { padding: 5px; font-size: 14px }
+input::file-selector-button { border: none; padding: 10px; margin-right: 10px; background: #eeebfc; color: #412477; font: inherit; font-weight: 600; border-radius: 6px; cursor: pointer }
+small { display: block; color: #55596b; margin-top: 5px }
+button { margin-top: 20px; padding: 12px 20px; background: #6132b6; color: white; font: inherit; font-weight: 650; border: 0; border-radius: 9px; cursor: pointer }
+button:hover { background: #48228e }
+button:disabled { opacity: .7 }
+:focus-visible { outline: 3px solid #4680c8; outline-offset: 3px }
+section { margin-top: 20px; border-radius: 10px; padding: 16px; background: #f0eff7 }
+section[data-state=pass] { background:#e9faf3; color:#085a43 }
+section[data-state=fail] { background:#fff0ee; color:#882513 }
+h2 { font-size: 18px; margin: 0 }
+dl { margin-bottom: 0 }
+dt { font-size: 13px; font-weight: 650; margin-top: 8px }
+dd { margin: 0; font: 14px/1.4 monospace; overflow-wrap: anywhere }
+aside { border-top: 1px solid #dbdae5; padding-top: 18px; margin-top: 22px; font-size: 14px }
+aside p:last-child { margin-bottom: 0 }
+a { color: #5825ac }
+@media (max-width: 450px) { main { padding: 8px 10px 20px } button { width:100% } }
