@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+  <title>Check a signed PDF · TrustMaster</title>
+  <link rel="stylesheet" href="pdf.css">
+  <script defer src="pdf.js"></script>
+</head>
+<body>
+<main>
+  <a class="brand" href="../">‹ &nbsp; TrustMaster</a>
+  <article>
+    <div class="rule"></div>
+    <div class="body">
+      <div class="category">PEARLKIT &nbsp; / &nbsp; DOCUMENTS</div>
+      <h1>Check a signed PDF</h1>
+      <p>Choose the original PDF and its detached PearlKit proof. This check runs on your device. Both files stay here.</p>
+      <form id="check">
+        <label for="document">Original PDF</label>
+        <input id="document" required type="file" accept=".pdf,application/pdf">
+        <label for="proof">Signature and version receipt</label>
+        <input id="proof" required type="file" accept=".json,application/json" aria-describedby="hint">
+        <small id="hint">Choose the matching .proof.json file.</small>
+        <label for="issuer">Trusted issuer public key</label>
+        <input id="issuer" type="text" spellcheck="false" maxlength="44" autocomplete="off" required aria-describedby="source" placeholder="Base58 public key">
+        <small id="source">Confirm the public key independently with the issuer. Never enter a private key.</small>
+        <button id="submit" type="submit" disabled>Check signature</button>
+        <noscript>Enable JavaScript to check files locally.</noscript>
+      </form>
+      <section id="result" aria-live="polite" aria-atomic="true" hidden>
+        <h2 id="title"></h2>
+        <p id="detail"></p>
+        <dl id="values"></dl>
+      </section>
+      <aside><strong>What this checks</strong>
+        <p>The issuer signature binds the exact PDF and the attached receipt. Compare the reference and revision with your records. Use <code>pearl verify-stamp</code> with the registry pin to check the registry signature too.</p>
+        <p>Current document status and Solana publication remain unchecked. For a printed verification block use the <a href="../?mode=document">document verifier</a>.</p>
+      </aside>
+    </div>
+  </article>
+</main>
+</body>
+</html>
